@@ -171,7 +171,7 @@ sub wonnx {
       for my $k (sort keys %{ $hdr->{meta} }) {
         next if $k eq 'ir_version' || $k eq 'producer_name' || exists $explicit_props{$k};
         my $v = $hdr->{meta}{$k};
-        croak "Metadata key '$k' on tensor '$name' must be a scalar" if ref($v);
+        croak "Metadata key '$k' on ndarray '$name' must be a scalar" if ref($v);
         my $str = defined($v) ? "$v" : '';
         if (exists $harvested_props{$k} && $harvested_props{$k} ne $str) {
           croak "Conflicting metadata for key '$k' between '$prop_source{$k}' and '$name'";
