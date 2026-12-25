@@ -7,3 +7,4 @@ MANIFEST.SKIP
 README.md
 t/01-onnx.t
 t/hdr-metadata.t
+t/pdldoc.t

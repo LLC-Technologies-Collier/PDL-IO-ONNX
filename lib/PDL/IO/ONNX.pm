@@ -227,6 +227,48 @@ PDL::IO::ONNX - Read, inspect, and rewrite ONNX protobuf model graphs with PDL n
     });
     my $m = ronnx('tiny.onnx');
 
+=head1 FUNCTIONS
+
+=head2 ronnx
+
+=for ref
+
+Read an ONNX model file into a hashref.
+
+=for usage
+
+    my $model = ronnx($file);
+
+The keys are C<ir_version>, C<producer_name>, C<graph_name>, C<metadata_props>
+(a hashref), C<nodes> (an arrayref of hashrefs with C<name>, C<op_type>,
+C<input>, and C<output>), and C<initializers> (a hashref by name).
+
+Each C<float> initializer stored as raw data becomes an ndarray, with its
+dimensions in the reverse of the ONNX order. Its header has the keys C<name>,
+C<format> (C<onnx>), and C<meta>. Other initializers are left as hashrefs with
+C<name>, C<data_type>, C<dims>, and C<raw_data>. Node attributes, inputs, and
+outputs of the graph are not read.
+
+=head2 wonnx
+
+=for ref
+
+Write an ONNX model file from a hashref.
+
+=for usage
+
+    wonnx($file, {
+      graph_name     => 'add_graph',
+      nodes          => [ { op_type => 'Add', input => ['x', 'w'], output => ['y'] } ],
+      initializers   => { w => float([1, 2, 3]) },
+      metadata_props => { author => 'me' },
+    });
+
+Accepts the keys that L</ronnx> returns. All initializers are written as
+C<float>. Metadata found in the ndarrays' headers is written too, and a value in
+C<metadata_props> takes precedence. Dies if the headers of two ndarrays disagree
+about a value.
+
 =head1 COPYRIGHT AND LICENSE
 
 Copyright (c) 2026 by Google LLC.
