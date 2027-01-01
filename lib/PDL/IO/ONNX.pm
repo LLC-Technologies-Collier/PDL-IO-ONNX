@@ -412,7 +412,7 @@ PDL::IO::ONNX - Read, inspect, and rewrite ONNX protobuf model graphs with PDL n
     });
     my $m = ronnx('tiny.onnx');
 
-=head1 FUNCTIONS AND METHODS
+=head1 FUNCTIONS
 
 =head2 ronnx
 
