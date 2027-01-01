@@ -412,6 +412,20 @@ PDL::IO::ONNX - Read, inspect, and rewrite ONNX protobuf model graphs with PDL n
     });
     my $m = ronnx('tiny.onnx');
 
+=head1 FUNCTIONS AND METHODS
+
+=head2 ronnx
+
+=for ref
+
+C<ronnx> in L<PDL::IO::ONNX> (Read, inspect, and rewrite ONNX protobuf model graphs with PDL ndarrays).
+
+=head2 wonnx
+
+=for ref
+
+C<wonnx> in L<PDL::IO::ONNX> (Read, inspect, and rewrite ONNX protobuf model graphs with PDL ndarrays).
+
 =head1 COPYRIGHT AND LICENSE
 
 Copyright (c) 2026 by Google LLC.
